@@ -410,4 +410,4 @@ distribuídos entre os estados e prioridades existentes.
 - internacionalização das mensagens;
 - acessibilidade e uma interface gráfica separada, preservando os serviços atuais.
 
-## Desenvolvido com Auxilio de IA
+## Desenvolvido com Auxílio de IA
