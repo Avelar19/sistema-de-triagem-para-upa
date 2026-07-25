@@ -113,13 +113,13 @@ para o detalhamento completo da regra.
 
 A função `classifyRisk` procura termos gerais em grupos fictícios. Exemplos:
 
-| Nível | Exemplos acadêmicos | Tempo máximo representado |
-|---|---|---:|
-| Vermelho | inconsciente, sem respirar, sangramento intenso | imediato |
-| Laranja | falta de ar intensa, confusão, dor muito forte | 10 min |
-| Amarelo | febre alta, dor moderada, vômitos persistentes | 60 min |
-| Verde | febre baixa, dor leve, tosse | 120 min |
-| Azul | renovação de receita, curativo simples | 240 min |
+| Nível    | Exemplos acadêmicos                             | Tempo máximo representado |
+| -------- | ----------------------------------------------- | ------------------------: |
+| Vermelho | inconsciente, sem respirar, sangramento intenso |                  imediato |
+| Laranja  | falta de ar intensa, confusão, dor muito forte  |                    10 min |
+| Amarelo  | febre alta, dor moderada, vômitos persistentes  |                    60 min |
+| Verde    | febre baixa, dor leve, tosse                    |                   120 min |
+| Azul     | renovação de receita, curativo simples          |                   240 min |
 
 Quando há termos de níveis diferentes, prevalece o de maior prioridade. O exemplo
 também eleva certos níveis em idades extremas, apenas para demonstrar condicionais;
@@ -127,18 +127,18 @@ essa regra não tem validade clínica.
 
 ## Requisitos implementados
 
-| Requisito | Implementação | Arquivos principais |
-|---|---|---|
-| R01 | Cadastro, busca, atualização, status, atendimento e cancelamento | `patient-service.ts`, `validators.ts` |
-| R02 | Funções pequenas, módulos, parâmetros obrigatórios/opcionais/padrão, arrow functions, named e default export | `src/services`, `src/utils`, `menu.ts` |
-| R03 | Classificação, fila ordenada, chamada, finalização e alteração de prioridade restrita por status | `classification-service.ts`, `queue-service.ts` |
-| R04 | Filtros, buscas e relatório com `map`, `filter`, `find`, `some`, `reduce` e `join` | `statistics-service.ts`, `patient-service.ts` |
-| R05 | Interfaces, unions, readonly, arrays tipados, atualizações imutáveis e `status` como única fonte de verdade | `patient.ts`, `priorities.ts`, serviços |
-| R06 | Leitura com `JSON.parse`, envio com `JSON.stringify`, validação estrita de dados externos, importação atômica | `patient-api.ts`, `patient-service.ts`, `validators.ts`, `patients.json` |
-| R07 | Testes nativos independentes do terminal, cobrindo casos válidos e inválidos | `tests/*.test.ts` |
-| RA01 | Regex de nome, CPF, telefone e e-mail; dígitos do CPF | `validators.ts`, `validators.test.ts` |
-| RA02 | Utility Types aplicados à entrada, atualização, resumo, estatística e visão somente leitura | `patient.ts` e serviços |
-| RA03 | Pattern matching exaustivo de mensagens de status | `classification-service.ts` |
+| Requisito | Implementação                                                                                                 | Arquivos principais                                                      |
+| --------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| R01       | Cadastro, busca, atualização, status, atendimento e cancelamento                                              | `patient-service.ts`, `validators.ts`                                    |
+| R02       | Funções pequenas, módulos, parâmetros obrigatórios/opcionais/padrão, arrow functions, named e default export  | `src/services`, `src/utils`, `menu.ts`                                   |
+| R03       | Classificação, fila ordenada, chamada, finalização e alteração de prioridade restrita por status              | `classification-service.ts`, `queue-service.ts`                          |
+| R04       | Filtros, buscas e relatório com `map`, `filter`, `find`, `some`, `reduce` e `join`                            | `statistics-service.ts`, `patient-service.ts`                            |
+| R05       | Interfaces, unions, readonly, arrays tipados, atualizações imutáveis e `status` como única fonte de verdade   | `patient.ts`, `priorities.ts`, serviços                                  |
+| R06       | Leitura com `JSON.parse`, envio com `JSON.stringify`, validação estrita de dados externos, importação atômica | `patient-api.ts`, `patient-service.ts`, `validators.ts`, `patients.json` |
+| R07       | Testes nativos independentes do terminal, cobrindo casos válidos e inválidos                                  | `tests/*.test.ts`                                                        |
+| RA01      | Regex de nome, CPF, telefone e e-mail; dígitos do CPF                                                         | `validators.ts`, `validators.test.ts`                                    |
+| RA02      | Utility Types aplicados à entrada, atualização, resumo, estatística e visão somente leitura                   | `patient.ts` e serviços                                                  |
+| RA03      | Pattern matching exaustivo de mensagens de status                                                             | `classification-service.ts`                                              |
 
 ## R02 — Funções, módulos e exports
 
@@ -169,9 +169,9 @@ essa regra não tem validade clínica.
   `StatisticsService` e as funções de `validators.ts`/`date-utils.ts` são
   exportadas de forma nomeada e usadas assim em `menu.ts`.
 - **Default export:** `menu.ts` exporta `runMenu` (`export default async
-  function runMenu()`) como o único export relevante do módulo — é o ponto de
+function runMenu()`) como o único export relevante do módulo — é o ponto de
   entrada da aplicação, importado em `index.ts` com `import runMenu from
-  "./menu.js"`. Antes, `PatientService` tinha named e default export ao mesmo
+"./menu.js"`. Antes, `PatientService` tinha named e default export ao mesmo
   tempo, mas o default nunca era usado em produção (só em teste); a decisão
   foi concentrar o default export em `menu.ts`, onde ele reflete um uso real.
 
@@ -360,7 +360,7 @@ apontar um erro caso um novo status seja criado sem tratamento correspondente.
 - **`status` como fonte única de verdade:** o campo `attended` foi removido do
   modelo interno `Patient` (era possível representar o estado contraditório
   `{ status: "ATTENDED", attended: false }`). `data/patients.json` mantém o
-  campo `attended` porque representa o formato *externo*, legado, dessa
+  campo `attended` porque representa o formato _externo_, legado, dessa
   "API"; `convertExternalPatient` (`patient-api.ts`) valida que, se presente,
   ele é consistente com `status` antes de descartá-lo — o `Patient` interno
   nunca chega a carregar essa informação duplicada. Isso preserva
@@ -409,3 +409,5 @@ distribuídos entre os estados e prioridades existentes.
 - importação/exportação de relatórios;
 - internacionalização das mensagens;
 - acessibilidade e uma interface gráfica separada, preservando os serviços atuais.
+
+## Desenvolvido com Auxilio de IA
