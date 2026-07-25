@@ -1,0 +1,96 @@
+[
+  {
+    "id": "patient-001",
+    "name": "Ana Souza",
+    "age": 72,
+    "cpf": "529.982.247-25",
+    "phone": "(11) 91234-5678",
+    "email": "ana.souza@example.com",
+    "symptoms": ["falta de ar intensa"],
+    "arrivalDate": "2026-07-22T10:00:00.000Z",
+    "priority": "ORANGE",
+    "status": "WAITING",
+    "attended": false
+  },
+  {
+    "id": "patient-002",
+    "name": "Bruno Lima",
+    "age": 34,
+    "cpf": "111.444.777-35",
+    "symptoms": ["dor moderada"],
+    "arrivalDate": "2026-07-22T09:45:00.000Z",
+    "priority": "YELLOW",
+    "status": "WAITING",
+    "attended": false
+  },
+  {
+    "id": "patient-003",
+    "name": "Carla Mendes",
+    "age": 28,
+    "cpf": "123.456.789-09",
+    "phone": "11987654321",
+    "symptoms": ["tosse"],
+    "arrivalDate": "2026-07-22T08:30:00.000Z",
+    "priority": "GREEN",
+    "status": "ATTENDED",
+    "attended": true
+  },
+  {
+    "id": "patient-004",
+    "name": "Diego Rocha",
+    "age": 45,
+    "cpf": "935.411.347-80",
+    "email": "diego.rocha@example.com",
+    "symptoms": ["sangramento intenso"],
+    "arrivalDate": "2026-07-22T10:10:00.000Z",
+    "priority": "RED",
+    "status": "IN_ATTENDANCE",
+    "attended": false
+  },
+  {
+    "id": "patient-005",
+    "name": "Elisa Alves",
+    "age": 19,
+    "cpf": "390.533.447-05",
+    "symptoms": ["renovação de receita"],
+    "arrivalDate": "2026-07-22T07:50:00.000Z",
+    "priority": "BLUE",
+    "status": "CANCELLED",
+    "attended": false
+  },
+  {
+    "id": "patient-006",
+    "name": "Fábio Nunes",
+    "age": 61,
+    "cpf": "168.995.350-09",
+    "phone": "(21) 99876-4321",
+    "symptoms": ["febre alta"],
+    "arrivalDate": "2026-07-22T09:20:00.000Z",
+    "priority": "YELLOW",
+    "status": "WAITING",
+    "attended": false
+  },
+  {
+    "id": "patient-007",
+    "name": "Gabriela Reis",
+    "age": 7,
+    "cpf": "862.883.667-57",
+    "symptoms": ["febre baixa"],
+    "arrivalDate": "2026-07-22T08:10:00.000Z",
+    "priority": "GREEN",
+    "status": "ATTENDED",
+    "attended": true
+  },
+  {
+    "id": "patient-008",
+    "name": "Heitor Costa",
+    "age": 52,
+    "cpf": "987.654.321-00",
+    "email": "heitor.costa@example.com",
+    "symptoms": ["dor muito forte"],
+    "arrivalDate": "2026-07-22T10:05:00.000Z",
+    "priority": "ORANGE",
+    "status": "WAITING",
+    "attended": false
+  }
+]
